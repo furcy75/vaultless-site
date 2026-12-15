@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Politique de confidentialité / Privacy Policy — Vaultless</title>
+    <link rel="icon" type="image/png" href="./icon-128.png" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #09090b;
+        --card: #18181b;
+        --border: #27272a;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --accent: #3b82f6;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.7;
+      }
+      header, main, footer {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 24px 20px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--border);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 700;
+      }
+      .brand img { width: 32px; height: 32px; border-radius: 6px; }
+      nav { display: flex; gap: 18px; font-size: 0.9rem; }
+      nav a { color: var(--muted); text-decoration: none; }
+      nav a:hover { color: var(--text); }
+      h1 { font-size: 1.75rem; margin-bottom: 6px; }
+      h2 { font-size: 1.15rem; margin-top: 28px; color: #ffffff; }
+      p, li { color: #d4d4d8; font-size: 0.95rem; }
+      .meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 24px; }
+      .box {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px 18px;
+        margin: 18px 0;
+      }
+      a { color: var(--accent); }
+      footer {
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./">
+        <img src="./icon-128.png" alt="Logo Vaultless" />
+        <span>Vaultless</span>
+      </a>
+      <nav>
+        <a href="./">Accueil</a>
+        <a href="./privacy.html">Confidentialité</a>
+        <a href="./terms.html">Conditions</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Politique de confidentialité (Privacy Policy)</h1>
+      <p class="meta">Dernière mise à jour : 15 décembre 2026 — Application : Vaultless</p>
+
+      <div class="box">
+        <strong>Résumé Zero-Knowledge :</strong> Vaultless ne dispose d'aucun serveur propriétaire,
+        ne collecte aucune donnée personnelle, n'intègre aucune télémétrie ni traceur publicitaire,
+        et n'a jamais accès à vos mots de passe ni à vos fichiers.
+      </div>
+
+      <h2>1. Données collectées et traitées</h2>
+      <p>
+        Vaultless fonctionne exclusivement côté client (dans votre navigateur Chrome/Firefox ou votre
+        application Android). Les données que vous saisissez (identifiants, mots de passe, notes,
+        champs personnalisés, pièces jointes) sont :
+      </p>
+      <ul>
+        <li>
+          <strong>Chiffrées localement</strong> sur votre appareil au format KeePass KDBX v4
+          (dérivation de clé Argon2id, chiffrement ChaCha20) et AES-256-GCM pour les pièces jointes.
+        </li>
+        <li>
+          <strong>Stockées uniquement</strong> à l'emplacement que vous choisissez explicitement :
+          dossier local de votre ordinateur/téléphone, votre propre compte Google Drive, votre propre
+          serveur S3 ou WebDAV.
+        </li>
+        <li>
+          <strong>Jamais transmises</strong> au développeur de Vaultless ni à des tiers à des fins
+          d'analyse, de publicité ou de profilage.
+        </li>
+      </ul>
+
+      <h2>2. Utilisation des données Google Drive (Google API Services)</h2>
+      <p>
+        Si vous activez volontairement la synchronisation Google Drive dans Vaultless, l'application
+        demande l'autorisation OAuth 2.0 limitée au seul champ d'application (scope) suivant :
+      </p>
+      <ul>
+        <li>
+          <code>https://www.googleapis.com/auth/drive.file</code> : permet uniquement de créer, lire,
+          mettre à jour et supprimer les fichiers chiffrés propres à Vaultless (<code>vault.kdbx</code>
+          et les blobs chiffrés <code>blobs/*.enc</code>) dans un répertoire unique
+          <code>Vaultless/</code> de votre Google Drive.
+        </li>
+      </ul>
+      <p>
+        Vaultless n'accède à aucun autre fichier, dossier, e-mail ou contact de votre compte Google.
+        Les échanges s'effectuent directement entre votre appareil et l'API officielle Google Drive
+        (<code>googleapis.com</code>) via HTTPS.
+      </p>
+      <div class="box">
+        <strong>Google API Services User Data Policy (Limited Use Disclosure) :</strong><br />
+        Vaultless's use and transfer to any other app of information received from Google APIs will
+        adhere to the
+        <a
+          href="https://developers.google.com/terms/api-services-user-data-policy"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Google API Services User Data Policy</a>, including the Limited Use requirements.
+        Google user data is never shared with third parties, never sold, never used for advertising,
+        and never used to train AI/ML models.
+      </div>
+
+      <h2>3. Stockage local et sécurité</h2>
+      <ul>
+        <li>
+          Les jetons d'accès OAuth2 et paramètres de l'application sont stockés localement sur votre
+          appareil (<code>chrome.storage.local</code> ou stockage privé chiffré Android).
+        </li>
+        <li>
+          Les coffres déverrouillés en mémoire vive sont automatiquement verrouillés et effacés lors
+          du délai d'inactivité configuré, de la mise en veille du système ou de la fermeture du navigateur.
+        </li>
+        <li>
+          L'audit optionnel de mots de passe compromis (<em>Have I Been Pwned</em>) utilise le
+          protocole <em>k-Anonymity</em> : seuls les 5 premiers caractères du hash SHA-1 sont envoyés,
+          jamais le mot de passe ni son empreinte complète.
+        </li>
+      </ul>
+
+      <h2>4. Conservation et suppression de vos données</h2>
+      <p>
+        Vous gardez à tout moment le contrôle total de vos données :
+      </p>
+      <ul>
+        <li>
+          Vous pouvez supprimer un coffre local depuis <em>Paramètres → Sécurité → Zone de danger</em>.
+        </li>
+        <li>
+          Vous pouvez révoquer l'accès de Vaultless à votre compte Google à tout moment depuis
+          <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">
+            myaccount.google.com/permissions
+          </a>
+          et supprimer le dossier <code>Vaultless/</code> directement dans votre Google Drive.
+        </li>
+      </ul>
+
+      <h2>5. Contact</h2>
+      <p>
+        Pour toute question relative à cette politique de confidentialité ou à la protection de vos
+        données, vous pouvez ouvrir une demande sur le dépôt public de présentation :
+        <a href="https://github.com/furcy75/vaultless-site/issues" target="_blank" rel="noopener noreferrer">
+          github.com/furcy75/vaultless-site/issues
+        </a>.
+      </p>
+    </main>
+
+    <footer>
+      <a href="./">← Retour à l'accueil Vaultless</a>
+    </footer>
+  </body>
+</html>
